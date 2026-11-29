@@ -10,7 +10,7 @@ export const pool = new Pool({
 export const initDB = async () => {
   try {
     await pool.query(`
-      CREATE TABLE IF NOT EXISTS users  (
+      CREATE TABLE IF NOT EXISTS users(
         id SERIAL PRIMARY KEY,
         name VARCHAR(255),
         email VARCHAR(255) UNIQUE NOT NULL,
@@ -25,7 +25,7 @@ export const initDB = async () => {
 
     //* Create User Table
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS profile (
+        CREATE TABLE IF NOT EXISTS profile(
           id SERIAL PRIMARY KEY,
           user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
           bio TEXT,
