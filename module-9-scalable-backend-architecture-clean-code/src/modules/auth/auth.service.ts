@@ -62,7 +62,7 @@ const generateAccessToken = async (token: string) => {
   if (!token) {
     throw new Error("Unauthorized User");
   }
-  //Decode Access Token
+  //Decode refresh Token
   const decode = jwt.verify(
     token as string,
     config.jwt_refresh_secret,
